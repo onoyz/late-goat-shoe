@@ -12,6 +12,9 @@ TEXT = (
 )
 LIMIT = 160
 SPOT = Path("/output/entry.txt")
+GOAT_NOTE = "the porch goat remains unrepentant"
+SHOE_COUNT = "one sneaker, one Croc, zero dignity"
+ARRIVAL = "late, but with photographic evidence"
 
 
 def check_text(text):
@@ -31,7 +34,7 @@ def send():
     SPOT.write_text(TEXT, encoding="utf-8")
     if SPOT.read_text(encoding="utf-8") != TEXT:
         raise OSError("text on disk differs from the source")
-    print(f"late excuse filed at 7:41: {len(TEXT)} chars, {len(TEXT.split())} words")
+    print(f"late excuse filed at 7:41: {len(TEXT)} chars; {GOAT_NOTE}; {SHOE_COUNT}; {ARRIVAL}")
 
 
 if __name__ == "__main__":
